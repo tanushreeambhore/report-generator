@@ -1,0 +1,234 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plant LPG Daily Reporting Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen"aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card">
+      <p class="eyebrow">Station access</p>
+      <h1 id="loginTitle">Plant LPG Reporting Login</h1>
+      <p class="login-copy">Enter your station name and password to open the daily information page.</p>
+
+      <label>
+        Station Name
+        <input id="stationName" name="stationName" type="text" placeholder="Example: North LPG" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input id="stationPassword" name="stationPassword" type="password" autocomplete="current-password" required>
+      </label>
+
+      <p id="loginError" class="login-error" role="alert"></p>
+      <button type="submit">Login</button>
+      <button id="showRegisterBtn" class="link-button" type="button">First time user? Register station</button>
+    </form>
+
+    <form id="registerForm" class="login-card hidden">
+      <p class="eyebrow">Create access</p>
+      <h1>Register Station</h1>
+      <p class="login-copy">Create a station login for this browser before using the daily information page.</p>
+
+      <label>
+        Station Name
+        <input id="registerStationName" name="registerStationName" type="text" placeholder="Example: North LPG" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input id="registerPassword" name="registerPassword" type="password" autocomplete="new-password" minlength="4" required>
+      </label>
+      <label>
+        Confirm Password
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="4" required>
+      </label>
+
+      <p id="registerError" class="login-error" role="alert"></p>
+      <button type="submit">Create Login</button>
+      <button id="showLoginBtn" class="link-button" type="button">Already registered? Login</button>
+    </form>
+  </section>
+
+  <div id="dashboardApp" class="app-shell hidden" aria-hidden="true">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Daily operations</p>
+        <h1>Plant LPG Reporting Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <span id="activeStation" class="station-pill"></span>
+        <button id="exportCsvBtn" class="secondary" type="button">Export CSV</button>
+        <button id="clearDraftBtn" class="ghost" type="button">Clear Draft</button>
+        <button id="logoutBtn" class="ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout single">
+      <section class="entry-panel" aria-labelledby="entryTitle">
+        <div class="section-heading">
+          <h2 id="entryTitle">Daily Plant Entry</h2>
+          <span id="saveState" class="status-pill">Draft saved locally</span>
+        </div>
+
+        <form id="reportForm">
+          <fieldset>
+            <legend>Plant Details</legend>
+            <div class="grid three">
+              <label>
+                Plant Name
+                <input name="plantName" type="text" placeholder="NAME" required>
+              </label>
+              <label>
+                Plant Code
+                <input name="plantCode" type="text" placeholder="CODE" required>
+              </label>
+              <label>
+                Date (DD/MM/YY)
+                <input name="date" type="text" pattern="\d{2}/\d{2}/\d{2}" placeholder="DD/MM/YY" maxlength="8" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>LPG Stock (kg)</legend>
+            <div class="grid three">
+              <label>
+                Opening
+                <input name="opening" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                Tanker Received
+                <input name="tankerReceived" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                SQC/Filled Cyl Received
+                <input name="sqcFilledCylReceived" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                Gain (Book)
+                <input name="gainBook" type="number" step="0.01">
+              </label>
+              <label>
+                Total
+                <input name="total" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                Cylinder Dispatch
+                <input name="cylinderDispatch" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                Tanker Dispatch Qty
+                <input name="tankerDispatchQty" type="number" min="0" step="0.01">
+              </label>
+              <label>
+                Tanker Dispatch Tanker no
+                <input name="tankerDispatchNo" type="text">
+              </label>
+              <label>
+                Closing
+                <input name="closing" type="number" min="0" step="0.01">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tanker And Dispatch Details</legend>
+            <div class="grid three">
+              <label>
+                Tanker at Unloading Point
+                <input name="tankerAtUnloadingPoint" type="text">
+              </label>
+              <label>
+                Load Tanker in Plant
+                <div class="multi-input" data-name="loadTankerInPlant">
+                  <div class="chips" aria-hidden="true"></div>
+                  <input class="multi-text" type="text" placeholder="Add tanker (press Enter or comma)" aria-label="Load Tanker in Plant">
+                  <input type="hidden" name="loadTankerInPlant" class="multi-hidden">
+                </div>
+              </label>
+              <label>
+                Empty Tanker Standing
+                <div class="multi-input" data-name="emptyTankerStanding">
+                  <div class="chips" aria-hidden="true"></div>
+                  <input class="multi-text" type="text" placeholder="Add tanker (press Enter or comma)" aria-label="Empty Tanker Standing">
+                  <input type="hidden" name="emptyTankerStanding" class="multi-hidden">
+                </div>
+              </label>
+              <label>
+                Storage Tanker Loaded
+                <input name="storageTankerLoaded" type="text">
+              </label>
+              <label>
+                Total LPG Stock (MT)
+                <input name="totalLpgStockMt" type="number" min="0" step="0.001">
+              </label>
+              <label>
+                Cumulative Dispatch
+                <input name="cumulativeDispatch" type="number" min="0" step="0.01">
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Bullet Rotogauge Reading</legend>
+            <div class="bullet-grid">
+              <section class="bullet-section" aria-labelledby="bullet1Title">
+                <h2 id="bullet1Title">Bullet 1</h2>
+                <div class="grid four">
+                  <label>
+                    Capacity (mt)
+                    <input name="bullet1Capacity" type="number" min="0" step="0.001">
+                  </label>
+                  <label>
+                    R (%)
+                    <input name="bullet1R" type="number" min="0" max="100" step="0.01">
+                  </label>
+                  <label>
+                    L (%)
+                    <input name="bullet1L" type="number" min="0" max="100" step="0.01">
+                  </label>
+                  <label>
+                    P (%)
+                    <input name="bullet1P" type="number" min="0" max="100" step="0.01">
+                  </label>
+                </div>
+              </section>
+
+              <section class="bullet-section" aria-labelledby="bullet2Title">
+                <h2 id="bullet2Title">Bullet 2</h2>
+                <div class="grid four">
+                  <label>
+                    Capacity (mt)
+                    <input name="bullet2Capacity" type="number" min="0" step="0.001">
+                  </label>
+                  <label>
+                    R (%)
+                    <input name="bullet2R" type="number" min="0" max="100" step="0.01">
+                  </label>
+                  <label>
+                    L (%)
+                    <input name="bullet2L" type="number" min="0" max="100" step="0.01">
+                  </label>
+                  <label>
+                    P (%)
+                    <input name="bullet2P" type="number" min="0" max="100" step="0.01">
+                  </label>
+                </div>
+              </section>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit">Submit Daily Report</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
